@@ -24,6 +24,30 @@
           "value": "这道题判定了在酉矩阵可随输入矩阵对选取的情况下，二维情形能否使用更小的统一系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The coefficient may be zero or negative, and the improvement is strict. Singular or zero inputs and nonnormal sums still have their right moduli.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts the existence of a uniform smaller coefficient in the matrix inequality with the sum of the input moduli inside the conjugation.",
+          "correspondence": "Existence and uniqueness of positive semidefinite roots identify the three conditionally quantified witnesses with their paper moduli. The explicit residual encodes the displayed order.",
+          "definitions": "The three right moduli are represented by positive semidefinite square roots of their right-sided Gram matrices. The manuscript defines Loewner order by the sign of the residual.",
+          "hypotheses": "The inputs are arbitrary normal complex two-by-two matrices. The real coefficient is below one quarter and the unitary may depend on the pair.",
+          "reviewer": "site-review-tdmDUnawHFxG-Fwnway3yQdO1RMiS2bHEYuWWBQb4NA",
+          "scope": "The upper bound at one quarter is supplied by Corollary 4.2. The strict-improvement question for dimension two is the proposition registered here.",
+          "source_statement": "The unnumbered question after Corollary 4.2 in §4 on p. 7 of arXiv:2602.19607v1 asks for the best constant at dimension two, with the inequality stated on p. 6."
+        },
+        "dependencies": "The source interpretation uses §1 and Corollary 4.2 of the fixed preprint together with positive semidefinite square-root existence and uniqueness. The frozen target imports Mathlib. The proof submission cites TrureTuring for the refutation.",
+        "domains": "The coefficient is real and all matrix variables have two rows and columns over the complex numbers. Matrix.unitaryGroup expresses the unitary restriction.",
+        "evidence": {
+          "audit_sha256": "3adc3e5ac53b19e764f9b6b7a41b396a0f9fb74825b224a820e4bff08d450baa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58ba81e2327302d7721a528175535548fe998b5ffea1192626d4f140d83f6b7c"
+        },
+        "nonvacuity": "The input class contains zero and identity matrices. Each Gram matrix has a unique positive semidefinite square root, and the unitary group contains the identity.",
+        "preparer": "site-publication-5f3fe24d109e129d75fe9b191aa573b84de23f58",
+        "reviewer": "site-review-tdmDUnawHFxG-Fwnway3yQdO1RMiS2bHEYuWWBQb4NA",
+        "source_sha256": "a386d6205132598de144085c0ad7e615e23d5878b046e97d0ec839b747606c00",
+        "target_digest": "b452bb591e1aabfdea98b07e59ee6d822b94b46759c4778369566ef19a2ed42f"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "5f3fe24d109e129d75fe9b191aa573b84de23f58",
         "sha256": "a386d6205132598de144085c0ad7e615e23d5878b046e97d0ec839b747606c00"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b452bb591e1aabfdea98b07e59ee6d822b94b46759c4778369566ef19a2ed42f"
     }
   }

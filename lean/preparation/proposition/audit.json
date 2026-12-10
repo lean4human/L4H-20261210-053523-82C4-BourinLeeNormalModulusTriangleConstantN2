@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict inequality excludes one quarter from the proposed improvement and permits all negative candidates.",
+      "clause": "uniform-improvement",
+      "conclusion": "The formal proposition asks whether one coefficient below the known bound works uniformly, in the affirmative direction of the displayed question.",
+      "definitions": "The division in the threshold is in the real coefficient type. The residual uses the real coefficient via its canonical inclusion into the complex scalars.",
+      "dependencies": "The reduction from a best-coefficient question to a strict-improvement question uses Corollary 4.2 as the published upper bound at one quarter.",
+      "hypotheses": "The coefficient ranges over all real numbers strictly below one quarter, including zero and negative values.",
+      "nonvacuity": "There are real candidates below one quarter, such as zero, and normal pairs exist in the specified dimension.",
+      "quantifiers": "A single real coefficient is chosen before the universal quantification over normal matrix pairs and before the unitary choice.",
+      "scope_and_credit": "Bourin and Lee supply the endpoint and pose two-dimensional sharpness. The pinned TrureTuring declaration refutes the strict improvement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and singular matrices are included. The sum can be nonnormal and has its own right-modulus predicate.",
+      "clause": "normal-complex-pair",
+      "conclusion": "The inequality is required for every pair of normal inputs in the fixed complex dimension.",
+      "definitions": "Complex matrices indexed by Fin 2 in each coordinate form the required two-by-two domain. The symbol ᴴ denotes conjugate transpose.",
+      "dependencies": "The matrix indexing, complex field and conjugate transpose used in this fragment come from Mathlib.",
+      "hypotheses": "Each input satisfies Xᴴ * X = X * Xᴴ, which is the normality condition in the manuscript.",
+      "nonvacuity": "Zero and the identity are complex two-by-two normal matrices, so the implications have actual inputs.",
+      "quantifiers": "Both matrices are universally quantified after the real coefficient is fixed. The normality predicates are separate implications for the two matrices.",
+      "scope_and_credit": "Section 1 gives the standard complex matrix domain and Corollary 4.2 quantifies over normal pairs. The p. 7 question fixes dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A may be zero or singular. Existence and uniqueness of the positive semidefinite root also hold in those cases.",
+      "clause": "right-modulus-of-A",
+      "conclusion": "The term PA in the residual supplies each occurrence of the right modulus of A in the displayed inequality.",
+      "definitions": "For X equal to A, the modulus is the unique positive semidefinite square root of Aᴴ * A. PA records that root.",
+      "dependencies": "Equivalence of the explicit predicate and right modulus uses the existence and uniqueness of positive semidefinite square roots.",
+      "hypotheses": "PA must be positive semidefinite and satisfy the matrix square identity with the right-sided Gram product Aᴴ * A.",
+      "nonvacuity": "Aᴴ * A is positive semidefinite, so its positive semidefinite square root gives an admissible PA for every A.",
+      "quantifiers": "The Lean target quantifies over PA and uses the implication to restrict it to square-root witnesses for the given A.",
+      "scope_and_credit": "The right modulus is defined in §1 of Bourin and Lee. The target encodes it through positivity and a square identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or singular B still has a positive semidefinite right modulus. There is no inverse in the definition.",
+      "clause": "right-modulus-of-B",
+      "conclusion": "PB supplies the right modulus of B in the base sum and in the sum inside the unitary conjugation.",
+      "definitions": "For X equal to B, PB is defined by the positive semidefinite square root of the right-sided Gram matrix Bᴴ * B.",
+      "dependencies": "Existence and uniqueness of a positive semidefinite square root justify interpreting PB as the right modulus.",
+      "hypotheses": "The fragment requires both positive semidefiniteness of PB and the matrix identity PB * PB = Bᴴ * B.",
+      "nonvacuity": "Bᴴ * B is positive semidefinite, so the positive semidefinite square root supplies an admissible PB.",
+      "quantifiers": "PB is universally quantified for the given B, with the implication restricting the admissible witnesses.",
+      "scope_and_credit": "The right modulus of the second input is the same operation from §1 used on the first input in Corollary 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus is defined when A + B is singular, zero or nonnormal because its Gram matrix remains positive semidefinite.",
+      "clause": "right-modulus-of-sum",
+      "conclusion": "The residual subtracts PS, which represents the entire modulus on the left side of the paper's inequality.",
+      "definitions": "Substitution of X = A + B in the right-modulus definition yields the positive semidefinite root of (A + B)ᴴ * (A + B).",
+      "dependencies": "The interpretation of PS uses positive semidefinite square-root existence and uniqueness, valid for the Gram matrix of any sum.",
+      "hypotheses": "PS is positive semidefinite and its square equals the right-sided Gram product of the sum, for any admissible pair.",
+      "nonvacuity": "For every pair, (A + B)ᴴ * (A + B) has a positive semidefinite square root and hence admits a PS witness.",
+      "quantifiers": "PS is universally quantified after both inputs. Its implication concerns the modulus for their particular sum.",
+      "scope_and_credit": "Section 1 supplies the right modulus of the sum and Corollary 4.2 places that modulus on the left of the order relation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is among the permissible unitaries, including for input pairs with zero or repeated moduli.",
+      "clause": "pair-dependent-unitary",
+      "conclusion": "For each such pair there must be a unitary witnessing the displayed inequality at the single fixed coefficient.",
+      "definitions": "Membership in Matrix.unitaryGroup (Fin 2) ℂ expresses unitarity of the same complex two-by-two matrix V used in V times a matrix times Vᴴ.",
+      "dependencies": "Mathlib supplies unitary group membership. Uniqueness of the three roots accounts for the apparent dependence on the extra Lean binders.",
+      "hypotheses": "The choice is made for a pair with both normality hypotheses and all three admissible modulus witnesses.",
+      "nonvacuity": "The unitary group contains the identity, and the right-modulus witnesses have unique values for each pair.",
+      "quantifiers": "The unitary is existentially quantified after A, B and their uniquely determined moduli, so it is permitted to vary with the pair.",
+      "scope_and_credit": "The pair-dependent quantifier is the 'for some unitary V' in Corollary 4.2 after its two normal inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive semidefinite order allows equality and singular residuals. The real scalar cast also permits negative coefficients.",
+      "clause": "conjugated-sum-and-order",
+      "conclusion": "The Lean expression asserts the right side minus the modulus of A + B is positive semidefinite, preserving the order direction and all summands.",
+      "definitions": "Loewner order S ≼ T means T minus S is positive semidefinite. The conjugated matrix is the sum PA + PB, and Vᴴ is the adjoint.",
+      "dependencies": "Mathlib supplies positive semidefiniteness, matrix operations and the real-to-complex cast. The order interpretation is explicit in the frozen manuscript.",
+      "hypotheses": "The residual is evaluated with the three positive semidefinite square-root witnesses and a unitary of the same size.",
+      "nonvacuity": "All terms are defined in the stated type for any pair of normal matrices. The residual imposes a substantive test on the chosen unitary.",
+      "quantifiers": "The residual is the property of the existentially chosen unitary for an arbitrary normal pair and the fixed real coefficient.",
+      "scope_and_credit": "The conjugated sum and order are from Corollary 4.2 in §4, which the p. 7 question follows. The formalized claim is the strict improvement in size two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58ba81e2327302d7721a528175535548fe998b5ffea1192626d4f140d83f6b7c",
+  "repository": "lean4human/L4H-20261210-053523-82C4-BourinLeeNormalModulusTriangleConstantN2",
+  "reviewer_operation": "site-review-tdmDUnawHFxG-Fwnway3yQdO1RMiS2bHEYuWWBQb4NA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The §4 question on p. 7 asks for the best coefficient at dimension two in Corollary 4.2 on p. 6. That corollary gives the endpoint one quarter for each normal pair. Determining whether the known bound is optimal reduces to whether any single real coefficient below it works with a pair-dependent unitary. The audited clauses pin the scalar, dimension, normality, each right modulus, the unitary, and the full ordered inequality in the frozen files.",
+  "source_digest": "a386d6205132598de144085c0ad7e615e23d5878b046e97d0ec839b747606c00",
+  "target_id": "proposition"
+}
