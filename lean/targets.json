@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053523-82C4-BourinLeeNormalModulusTriangleConstantN2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $c<\\tfrac14$ such that for every pair of normal matrices $A,B\\in M_2(\\mathbb C)$ there is a unitary $V\\in M_2(\\mathbb C)$ satisfying\n$$\n|A+B|\\preceq |A|+|B|+c\\,V\\bigl(|A|+|B|\\bigr)V^*.\n$$\nCorollary 4.2 gives this bound with $c=\\tfrac14$. The question is whether a single smaller coefficient works for all pairs.",
+          "title": "Can Bourin–Lee’s normal-matrix modulus bound be improved in dimension two?",
+          "value": "The question determines whether allowing the unitary to vary with the pair of matrices permits a smaller uniform coefficient in dimension two."
+        },
+        "zh": {
+          "statement": "是否存在一个实数 $c<\\tfrac14$，使得对每一对正规矩阵 $A,B\\in M_2(\\mathbb C)$，都存在酉矩阵 $V\\in M_2(\\mathbb C)$ 满足\n$$\n|A+B|\\preceq |A|+|B|+c\\,V\\bigl(|A|+|B|\\bigr)V^*.\n$$\n推论 4.2 已给出 $c=\\tfrac14$ 时的上界。问题是能否对所有矩阵对统一选取一个更小的系数。",
+          "title": "Bourin–Lee 的正规矩阵模不等式在二维时能否改进？",
+          "value": "这道题判定了在酉矩阵可随输入矩阵对选取的情况下，二维情形能否使用更小的统一系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "arXiv:2602.19607v1, §4, printed and PDF p. 7, the unnumbered question asking “what is the best constant for n = 2 ?” in the paragraph following Corollary 4.2.",
+        "path": "README.md",
+        "prior_credit": "Bourin and Lee prove the bound at $c=\\tfrac14$ in Corollary 4.2 and prove sharpness for $n\\ge3$. The cited TrureTuring declaration rules out every smaller real coefficient for $n=2$. Together, Corollary 4.2 and the Lean result give the attained best coefficient $\\tfrac14$ in dimension two.",
+        "revision": "5f3fe24d109e129d75fe9b191aa573b84de23f58",
+        "sha256": "a386d6205132598de144085c0ad7e615e23d5878b046e97d0ec839b747606c00"
+      },
+      "state": "preparing",
+      "target_digest": "b452bb591e1aabfdea98b07e59ee6d822b94b46759c4778369566ef19a2ed42f"
+    }
+  }
 }
